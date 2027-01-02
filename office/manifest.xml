@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+  <Id>7c4b1f0e-52d6-4f0b-9a3e-6d1f8e2b7a35</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Crevix Studio</ProviderName>
+  <DefaultLocale>ja-JP</DefaultLocale>
+  <DisplayName DefaultValue="デザイン着せ替え"/>
+  <Description DefaultValue="中身はそのままに、Excel・PowerPoint・Wordの見た目をそろえます。"/>
+  <IconUrl DefaultValue="https://smg241268-spec.github.io/kisekai-design/img/office-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://smg241268-spec.github.io/kisekai-design/img/office-64.png"/>
+  <SupportUrl DefaultValue="https://smg241268-spec.github.io/crevix-studio/contact/"/>
+  <AppDomains><AppDomain>https://smg241268-spec.github.io</AppDomain></AppDomains>
+  <Hosts><Host Name="Document"/><Host Name="Presentation"/><Host Name="Workbook"/></Hosts>
+  <DefaultSettings><SourceLocation DefaultValue="https://smg241268-spec.github.io/kisekai-design/office/index.html"/></DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document"><DesktopFormFactor><ExtensionPoint xsi:type="PrimaryCommandSurface"><OfficeTab id="TabHome"><Group id="Kisekae.Word.Group"><Label resid="Group"/><Icon><bt:Image size="16" resid="Icon16"/><bt:Image size="32" resid="Icon32"/><bt:Image size="80" resid="Icon80"/></Icon><Control xsi:type="Button" id="Kisekae.Word.Open"><Label resid="Button"/><Supertip><Title resid="Button"/><Description resid="Tip"/></Supertip><Icon><bt:Image size="16" resid="Icon16"/><bt:Image size="32" resid="Icon32"/><bt:Image size="80" resid="Icon80"/></Icon><Action xsi:type="ShowTaskpane"><TaskpaneId>Kisekae.Pane</TaskpaneId><SourceLocation resid="Pane"/></Action></Control></Group></OfficeTab></ExtensionPoint></DesktopFormFactor></Host>
+      <Host xsi:type="Presentation"><DesktopFormFactor><ExtensionPoint xsi:type="PrimaryCommandSurface"><OfficeTab id="TabHome"><Group id="Kisekae.PowerPoint.Group"><Label resid="Group"/><Icon><bt:Image size="16" resid="Icon16"/><bt:Image size="32" resid="Icon32"/><bt:Image size="80" resid="Icon80"/></Icon><Control xsi:type="Button" id="Kisekae.PowerPoint.Open"><Label resid="Button"/><Supertip><Title resid="Button"/><Description resid="Tip"/></Supertip><Icon><bt:Image size="16" resid="Icon16"/><bt:Image size="32" resid="Icon32"/><bt:Image size="80" resid="Icon80"/></Icon><Action xsi:type="ShowTaskpane"><TaskpaneId>Kisekae.Pane</TaskpaneId><SourceLocation resid="Pane"/></Action></Control></Group></OfficeTab></ExtensionPoint></DesktopFormFactor></Host>
+      <Host xsi:type="Workbook"><DesktopFormFactor><ExtensionPoint xsi:type="PrimaryCommandSurface"><OfficeTab id="TabHome"><Group id="Kisekae.Excel.Group"><Label resid="Group"/><Icon><bt:Image size="16" resid="Icon16"/><bt:Image size="32" resid="Icon32"/><bt:Image size="80" resid="Icon80"/></Icon><Control xsi:type="Button" id="Kisekae.Excel.Open"><Label resid="Button"/><Supertip><Title resid="Button"/><Description resid="Tip"/></Supertip><Icon><bt:Image size="16" resid="Icon16"/><bt:Image size="32" resid="Icon32"/><bt:Image size="80" resid="Icon80"/></Icon><Action xsi:type="ShowTaskpane"><TaskpaneId>Kisekae.Pane</TaskpaneId><SourceLocation resid="Pane"/></Action></Control></Group></OfficeTab></ExtensionPoint></DesktopFormFactor></Host>
+    </Hosts>
+    <Resources>
+      <bt:Images><bt:Image id="Icon16" DefaultValue="https://smg241268-spec.github.io/kisekai-design/img/office-16.png"/><bt:Image id="Icon32" DefaultValue="https://smg241268-spec.github.io/kisekai-design/img/office-32.png"/><bt:Image id="Icon80" DefaultValue="https://smg241268-spec.github.io/kisekai-design/img/office-80.png"/></bt:Images>
+      <bt:Urls><bt:Url id="Pane" DefaultValue="https://smg241268-spec.github.io/kisekai-design/office/index.html"/></bt:Urls>
+      <bt:ShortStrings><bt:String id="Group" DefaultValue="着せ替え"/><bt:String id="Button" DefaultValue="着せ替える"/></bt:ShortStrings>
+      <bt:LongStrings><bt:String id="Tip" DefaultValue="デザインを選んで、見た目だけを変えます。元のファイルは変わりません。"/></bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

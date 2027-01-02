@@ -101,6 +101,9 @@ footer{position:relative;--c:var(--lilac);padding:74px 16px 40px;text-align:cent
 @keyframes scribble{0%{stroke-dashoffset:1.1}55%,75%{stroke-dashoffset:0}100%{stroke-dashoffset:-1.1}}
 @media(prefers-reduced-motion:no-preference){#status.busy path{animation:scribble 1.3s ease-in-out infinite}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* アプリとして開いたときは、紹介を省いてすぐ使える画面にする */
+@media(display-mode:standalone){#hero,.wide,#install,nav a[href="#install"],#hero+.ks-scr{display:none}}
+#how #safe{grid-column:1/-1}#prepare:disabled{opacity:.75;cursor:default}
 @media(max-width:820px){
   header{padding:6px 16px 11px;gap:14px}.brand{font-size:1.02rem}nav a:not(:first-child){display:none}
   .in{padding:30px 18px 76px}.top{padding:14px 18px 10px}.two,.even{grid-template-columns:minmax(0,1fr);gap:30px}

@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id), el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
-const V = document.documentElement.dataset.v, TYPES = /\.(pptx|xlsx|xlsm|html?)$/i, MAX = 50 * 1024 * 1024;
+const V = document.documentElement.dataset.v, TYPES = /\.(pptx|docx|xlsx|xlsm|html?)$/i, MAX = 50 * 1024 * 1024;
 let worker, seq = 0, file = null, base64 = null, result = null, run = 0, preset = null;
 const wait = new Map();
 
@@ -56,7 +56,7 @@ for (const c of document.querySelectorAll("#panel input,#panel select:not(#base)
 // ---- ファイル
 async function pick(f) {
   if (!f) return;
-  if (!TYPES.test(f.name)) return say("PowerPoint（.pptx）、Excel（.xlsx）、HTMLのファイルを選んでください。.pptや.xlsは、保存し直すと使えます。", false, true);
+  if (!TYPES.test(f.name)) return say("PowerPoint（.pptx）、Word（.docx）、Excel（.xlsx）、HTMLのファイルを選んでください。.pptや.xlsは、保存し直すと使えます。", false, true);
   if (f.size > MAX) return say("50MBまでのファイルを選んでください。", false, true);
   file = { name: f.name, data: await f.arrayBuffer() };
   $("fileName").textContent = f.name;
@@ -84,7 +84,7 @@ async function convert(jump) {
     if (jump) $("post").scrollIntoView();
   } catch (e) { if (me === run) { $("result").hidden = true; $("empty").hidden = false; say(e.message, false, true); } }
 }
-const MIME = { pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", zip: "application/zip", png: "image/png", html: "text/html", css: "text/css", json: "application/json" };
+const MIME = { pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", zip: "application/zip", png: "image/png", html: "text/html", css: "text/css", json: "application/json" };
 function save(name, data) {
   const url = URL.createObjectURL(new Blob([data], { type: MIME[name.split(".").pop()] || "application/octet-stream" }));
   const a = el("a", { href: url, download: name }); document.body.append(a); a.click(); a.remove();
@@ -152,3 +152,17 @@ $("saveCss").onclick = async () => save("theme.css", (preset ??= await call("pre
 // ---- Instagramなどのアプリ内ブラウザでは保存できないことがある
 if (/Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent)) $("inapp").hidden = false;
 labels();
+
+// ---- アプリとして使う
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("message", ({ data }) =>
+    data === "ready" ? ($("prepare").textContent = "準備できました。通信がなくても使えます", say("")) : data === "failed" && ($("prepare").disabled = false, say("準備できませんでした。通信環境のよい場所でもう一度押してください。", false, true)));
+  $("prepare").onclick = async () => { $("prepare").disabled = true; say("オフライン用に保存しています。", true); (await navigator.serviceWorker.ready).active.postMessage("prepare"); };
+} else $("prepare").hidden = true;
+let ask;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; $("installBtn").hidden = false; });
+$("installBtn").onclick = async () => { ask.prompt(); await ask.userChoice; ask = null; $("installBtn").hidden = true; };
+addEventListener("appinstalled", () => { $("installBtn").hidden = true; if (!$("prepare").disabled) $("prepare").click(); });
+// Finderなどで「このアプリで開く」を選んだファイルを受け取る（Chrome・Edge）
+if ("launchQueue" in window) launchQueue.setConsumer(async p => { if (p.files?.length) pick(await p.files[0].getFile()); });

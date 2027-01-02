@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja" data-v="1fe9b723">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>着せ替え（Office用）</title>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&amp;family=Yusei+Magic&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="pane.css?v=1fe9b723">
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script src="pane.js?v=1fe9b723" defer></script>
+</head>
+<body class="ks">
+<main>
+  <div id="outside" hidden><h1>Officeの中で使うページです</h1><p>Excel、PowerPoint、Wordの「ホーム」にある「着せ替える」から開いてください。</p><p><a href="../">ブラウザで使う版はこちら</a></p></div>
+  <div id="app" hidden>
+    <div class="ks-paper ks-drawn"><i></i><i></i><div class="live"><div class="pv"><div style="background:#FFFFFF;color:#000000;padding:6.08cqw">
+<div class="t" style="font-size:4.72cqw;margin-bottom:1.69cqw">研究の問いと仮説</div>
+<div class="row" style="font-size:3.37cqw;line-height:1.47;"><div><p style="font-weight:700">問い</p><p>・利用時間は孤独感を高めるか</p></div>
+<div><p style="font-weight:700">仮説</p><p>・閲覧だけの人ほど孤独感が高い</p></div></div>
+<table style="margin-top:1.69cqw"><tr><th style="border:1px solid #000000;padding:0.68cqw 1.18cqw;">著者（年）</th><th style="border:1px solid #000000;padding:0.68cqw 1.18cqw;">主な結果</th><th style="border:1px solid #000000;padding:0.68cqw 1.18cqw;">標本数</th></tr><tr><td style="border:1px solid #000000;padding:0.68cqw 1.18cqw;">佐藤（2019）</td><td style="border:1px solid #000000;padding:0.68cqw 1.18cqw;">弱い正の相関</td><td style="border:1px solid #000000;padding:0.68cqw 1.18cqw;">842</td></tr><tr><td style="border:1px solid #000000;padding:0.68cqw 1.18cqw;">鈴木・李（2023）</td><td style="border:1px solid #000000;padding:0.68cqw 1.18cqw;">負の相関</td><td style="border:1px solid #000000;padding:0.68cqw 1.18cqw;">1,206</td></tr></table></div></div></div></div>
+    <label for="base">デザイン</label><select id="base"><option value="academic_simple">ゼミ発表（白背景・黒文字）</option><option value="corporate_navy">社内資料（ネイビー）</option><option value="soft_editorial">読みもの風（やわらかい生成り）</option><option value="crevix_crayon">クレヨン（Crevix Studio）</option></select>
+    <button type="button" class="ks-btn ks-drawn" id="go">着せ替える</button>
+    <p class="hint">新しいファイルとして開きます。今のファイルは変わりません。</p>
+    <details id="tune"><summary>細かく調整する</summary>
+      <label for="deco">装飾 <output id="decoNow"></output></label><input id="deco" type="range" min="0" max="2" value="0">
+      <label for="size">文字の大きさ <output id="sizeNow"></output></label><input id="size" type="range" min="0" max="4" value="2">
+      <label for="space">余白 <output id="spaceNow"></output></label><input id="space" type="range" min="0" max="4" value="2">
+      <label for="accent">アクセント色</label><select id="accent"><option value="テーマのまま">テーマのまま</option><option value="黒">黒</option><option value="紺">紺</option><option value="深緑">深緑</option><option value="えんじ">えんじ</option><option value="茶">茶</option></select>
+      <label for="border">表の罫線</label><select id="border"><option value="テーマのまま">テーマのまま</option><option value="格子">格子</option><option value="横線のみ">横線のみ</option><option value="なし">なし</option></select>
+      <div id="forExcel" hidden><label for="colors">塗り色</label><select id="colors"><option value="keep">意味のありそうな色は残す</option><option value="clear">すべて無地にする</option></select></div>
+      <div id="forPpt" hidden><label for="mode">並べ方</label><select id="mode"><option value="auto">自動（図解だけ配置を保つ）</option><option value="rebuild">すべて並べ直す</option><option value="restyle">すべて配置を保つ</option></select>
+      <label for="overflow">1枚に入りきらないとき</label><select id="overflow"><option value="split">続きのスライドを作る</option><option value="shrink">文字を小さくする</option></select></div>
+    </details>
+    <div id="result" hidden><h2>結果</h2><p id="check"></p><ul id="warn"></ul><details id="goneBox"><summary id="goneCount"></summary><ul id="gone"></ul></details></div>
+
+    <section id="paste" hidden>
+      <h2 id="pasteTitle">Excelの表をスライドにする</h2>
+      <p>Excelで表を選んでコピーし、下の枠に貼り付けてください。</p>
+      <textarea id="tsv" rows="4" placeholder="ここに貼り付け" aria-label="Excelの表"></textarea>
+      <div id="found" hidden>
+        <p id="size-info" class="good"></p>
+        <label for="title">タイトル</label><input id="title" type="text" maxlength="80">
+        <div id="chartOpts"><label for="layout">見せ方</label><select id="layout"><option value="table">表</option><option value="chart">グラフ</option><option value="both">表とグラフ</option></select>
+        <div id="cols" hidden><label for="value">グラフにする数値</label><select id="value"></select><label for="label">項目の名前</label><select id="label"></select></div></div>
+        <button type="button" class="ks-btn ks-drawn" id="insert">スライドを追加</button>
+      </div>
+    </section>
+    <section id="toPpt" hidden><h2>表をスライドにするには</h2><p>表を選んでコピーし、PowerPointでこのパネルを開いて貼り付けます。Wordにも同じ手順で入れられます。</p></section>
+  </div>
+  <p id="status" role="status" hidden><svg viewBox="0 0 210 18" aria-hidden="true"><path pathLength="1" d="M5 11C50 4 90 13 130 7S190 8 205 5"/></svg><span id="statusText"></span></p>
+</main>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* 変換エンジン（Python）を画面とは別の場所で動かす。通信はこのサイトのファイルの読み込みだけ。 */
 importScripts("py/pyodide.js");
 const WHEELS = ["typing_extensions-4.16.0-py3-none-any.whl", "xlsxwriter-3.3.8-py3-none-any.whl", "et_xmlfile-2.0.0-py3-none-any.whl",
-  "openpyxl-3.1.5-py2.py3-none-any.whl", "python_pptx-1.0.2-py3-none-any.whl"];
+  "openpyxl-3.1.5-py2.py3-none-any.whl", "python_pptx-1.0.2-py3-none-any.whl", "python_docx-1.2.0-py3-none-any.whl"];
 const V = new URL(location.href).search;
 const here = f => new URL(f, location.href).href;
 let api, fonts;
@@ -34,6 +34,12 @@ const jobs = {
   convert(name, buf, s) {
     const src = py.toPy(new Uint8Array(buf)), r = api.convert(name, src, s), info = JSON.parse(r.get(0));
     info.data = bytes(r.get(1)); r.destroy(); src.destroy();
+    return info;
+  },
+  pasteInfo: t => JSON.parse(api.paste_info(t)),
+  paste(...a) {
+    const r = api.paste(...a), info = JSON.parse(r.get(0));
+    info.data = bytes(r.get(1)); r.destroy();
     return info;
   },
   async social(fmt) {

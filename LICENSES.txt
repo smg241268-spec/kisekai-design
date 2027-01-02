@@ -3,6 +3,7 @@
 Pyodide 0.28.3                 Mozilla Public License 2.0   https://github.com/pyodide/pyodide
 CPython                        PSF License                  https://www.python.org/
 python-pptx 1.0.2              MIT License                  https://github.com/scanny/python-pptx
+python-docx 1.2.0              MIT License                  https://github.com/python-openxml/python-docx
 openpyxl 3.1.5 / et_xmlfile    MIT License                  https://openpyxl.readthedocs.io/
 XlsxWriter                     BSD 2-Clause License         https://github.com/jmcnamara/XlsxWriter
 lxml                           BSD 3-Clause License         https://lxml.de/
