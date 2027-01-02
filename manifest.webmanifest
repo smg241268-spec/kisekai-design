@@ -1,7 +1,7 @@
 {
-  "name": "デザイン着せ替え",
-  "short_name": "着せ替え",
-  "description": "チェックを入れるだけで、Excel・PowerPoint・Wordを好きなデザインに変えます。",
+  "name": "Excel着せ替え",
+  "short_name": "Excel着せ替え",
+  "description": "チェックを入れるだけで、Excelの数値・表の形式・デザインをそろえられます。無料・登録不要。ファイルは送信されません。",
   "lang": "ja",
   "id": "./",
   "start_url": "./",
@@ -10,14 +10,34 @@
   "background_color": "#e6eaee",
   "theme_color": "#17365d",
   "icons": [
-    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "img/icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icon-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "file_handlers": [
-    { "action": "./", "accept": {
-      "application/vnd.openxmlformats-officedocument.presentationml.presentation": [".pptx"],
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"] } }
+    {
+      "action": "./",
+      "accept": {
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
+          ".xlsx"
+        ],
+        "application/vnd.ms-excel.sheet.macroEnabled.12": [
+          ".xlsm"
+        ]
+      }
+    }
   ]
 }
