@@ -1,23 +1,18 @@
 # デザイン着せ替え
 
-PowerPointやExcelの中身はそのままに、見た目だけを着せ替える無料ツールです。
+チェックを入れるだけで、Excel・PowerPoint・Wordを好きなデザインに変えられる無料アプリです。
 
 **使う：https://smg241268-spec.github.io/kisekai-design/**
 
-- スライド、文書、表、HTMLの見た目を、同じデザインにそろえます。
-- スライドをInstagram用の画像やWebページに変えられます。
+- 中身はそのままに、見た目だけを変えます。本文が残っているかを毎回照合します。
+- Excelの表から、PowerPoint・Word・SNS用の画像・Webページを作れます。
+- 作ったデザインは名前を付けて残せます。
 - 登録不要です。ファイルはどこにも送信されず、ブラウザの中だけで変換します。
-
-## Officeの中で使う（Mac・試験版）
-
-Excel・PowerPoint・Wordの「ホーム」に「着せ替える」ボタンを足せます。ターミナルに次の1行を貼り、3つのアプリを開き直してください。
-
-```
-for a in Excel Powerpoint Word; do d=~/Library/Containers/com.microsoft.$a/Data/Documents/wef; mkdir -p "$d" && curl -fsS https://smg241268-spec.github.io/kisekai-design/office/manifest.xml -o "$d/kisekae.xml" && echo "$a OK"; done
-```
-
-やめるときは、それぞれの `wef` フォルダにある `kisekae.xml` を消します。
 
 変換はPythonをブラウザで動かして行います（[Pyodide](https://pyodide.org/)）。使っているソフトウェアとフォントは [LICENSES.txt](LICENSES.txt) を見てください。
 
+`office/` は、Officeの「ホーム」にボタンを足す試験版です。Macで入れた場合は、`~/Library/Containers/com.microsoft.Excel`（Powerpoint、Wordも同様）の `Data/Documents/wef` にある `kisekae.xml` を消すと外れます。
+
 つくった人：[Crevix Studio / ユア](https://smg241268-spec.github.io/crevix-studio/)
+
+Microsoft、Excel、PowerPoint、Wordは、米国Microsoft Corporationの商標です。このアプリは同社の製品ではありません。

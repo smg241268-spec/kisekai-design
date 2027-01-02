@@ -13,4 +13,4 @@ typing_extensions              PSF License                  https://github.com/p
 フォント（SIL Open Font License 1.1  https://openfontlicense.org/）
 Zen Kaku Gothic New            Copyright The Zen Kaku Gothic New Project Authors
 Shippori Mincho                Copyright The Shippori Mincho Project Authors（収録文字を減らしています）
-Klee One / Yusei Magic         Google Fonts から配信
+BIZ UDPGothic / Klee One / Yusei Magic         Google Fonts から配信

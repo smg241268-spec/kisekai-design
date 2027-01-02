@@ -42,15 +42,16 @@ const jobs = {
     info.data = bytes(r.get(1)); r.destroy();
     return info;
   },
-  async social(fmt) {
-    await loadFonts();
-    const r = api.social(fmt), info = JSON.parse(r.get(0)), list = r.get(1);
-    info.images = Array.from({ length: list.length }, (_, i) => bytes(list.get(i)));
-    list.destroy(); r.destroy();
-    return info;
+  open(name, buf) { const src = py.toPy(new Uint8Array(buf)); try { return JSON.parse(api.open_file(name, src)); } finally { src.destroy(); } },
+  async render(target, s) { if (target === "images") await loadFonts(); return JSON.parse(api.render(target, s)); },
+  original: () => JSON.parse(api.original()),
+  async save(targets, s) {
+    if (targets.includes("images")) await loadFonts();
+    const r = api.save(targets, s), name = r.get(0), data = bytes(r.get(1)); r.destroy();
+    return { name, data };
   },
-  zip: c => bytes(api.social_zip(c)),
-  web: () => api.web_page(),
+  exportDesign: (s, name) => api.export_design(s, name),
+  importDesign: t => api.import_design(t),
 };
 let queue = Promise.resolve();
 onmessage = ({ data: { id, job, args } }) => {

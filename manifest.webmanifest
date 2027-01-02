@@ -1,14 +1,14 @@
 {
   "name": "デザイン着せ替え",
   "short_name": "着せ替え",
-  "description": "PowerPointやExcelの中身はそのままに、見た目だけを着せ替えます。",
+  "description": "チェックを入れるだけで、Excel・PowerPoint・Wordを好きなデザインに変えます。",
   "lang": "ja",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fffefa",
-  "theme_color": "#fffefa",
+  "background_color": "#e6eaee",
+  "theme_color": "#17365d",
   "icons": [
     { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
@@ -17,6 +17,7 @@
   "file_handlers": [
     { "action": "./", "accept": {
       "application/vnd.openxmlformats-officedocument.presentationml.presentation": [".pptx"],
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"] } }
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"] } }
   ]
 }
